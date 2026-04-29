@@ -1,0 +1,6 @@
+@AlertManagementAPI_HostAddress = http://localhost:5187
+
+GET {{AlertManagementAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
