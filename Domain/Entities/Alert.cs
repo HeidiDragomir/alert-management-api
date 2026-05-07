@@ -5,18 +5,18 @@ namespace AlertManagementAPI.Domain.Entities
     public class Alert
     {
         public Guid Id { get; init; }
-        public string Message { get; set; } = string.Empty;
+        public string Message { get; set; } = null!;
         public AlertStatus Status { get; private set; }
-        public string Area { get; set; } = string.Empty;
+        public string Area { get; set; } = null!;
         public DateTime CreatedAt { get; set; }
 
         public Alert(string message, string area)
         {
             if (string.IsNullOrWhiteSpace(message))
-                throw new ArgumentException("Meddelande får inte vara tomt.", nameof(message));
+                throw new ArgumentException("Message cannot be empty.", nameof(message));
 
             if (string.IsNullOrWhiteSpace(area))
-                throw new ArgumentException("Område måste anges.", nameof(area));
+                throw new ArgumentException("Area must be specified.", nameof(area));
 
             Id = Guid.NewGuid();
             Message = message;
@@ -28,14 +28,14 @@ namespace AlertManagementAPI.Domain.Entities
         public void Publish()
         {
             if (Status != AlertStatus.Draft)
-                throw new InvalidOperationException("Endast alerts med status Draft kan publiceras.");
+                throw new InvalidOperationException("Only alerts with 'Draft' status can be published.");
             Status = AlertStatus.Published;
         }
 
         public void Cancel()
         {
             if (Status != AlertStatus.Published)
-                throw new InvalidOperationException("Endast alerts med status Published kan avbrytas.");
+                throw new InvalidOperationException("Only alerts with 'Published' status can be canceled.");
             Status = AlertStatus.Cancelled;
         }
     }

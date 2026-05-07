@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>SignalR Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+</head>
+<body>
+    <h1>SignalR Test</h1>
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("http://localhost:8080/hubs/alerts")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("alert_created", data => {
+            console.log("Alert created:", data);
+        });
+
+        connection.on("alert_published", data => {
+            console.log("Alert published:", data);
+        });
+
+        connection.on("alert_cancelled", data => {
+            console.log("Alert cancelled:", data);
+        });
+
+        connection.start()
+            .then(() => console.log("Connected"))
+            .catch(err => console.error(err));
+
+        connection.onclose(err => {
+            console.log("Connection closed", err);
+        });
+    </script>
+</body>
+</html>

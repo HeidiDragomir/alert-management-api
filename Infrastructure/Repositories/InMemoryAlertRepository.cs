@@ -2,7 +2,7 @@
 using AlertManagementAPI.Domain.Entities;
 using AlertManagementAPI.Domain.Enums;
 
-namespace AlertManagementAPI.Infrastructure
+namespace AlertManagementAPI.Infrastructure.Repositories
 {
     public class InMemoryAlertRepository : IAlertRepository
     {
