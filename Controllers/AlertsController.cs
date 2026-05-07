@@ -26,57 +26,28 @@ namespace AlertManagementAPI.Controllers
         public async Task<IActionResult> GetById(Guid id)
         {
             var result = await _alertService.GetAlertByIdAsync(id);
-            return result != null ? Ok(result) : NotFound();
+            return Ok(result);
         }
 
         [HttpPost]
         public async Task<IActionResult> Create(CreateAlertDTO dto)
         {
-            try
-            {
-                var result = await _alertService.CreateAlertAsync(dto);
-                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
+            var result = await _alertService.CreateAlertAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
 
         [HttpPost("{id}/publish")]
         public async Task<IActionResult> Publish(Guid id)
         {
-            try
-            {
-                await _alertService.PublishAlertAsync(id);
-                return NoContent();
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(new { message = ex.Message });
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
+            await _alertService.PublishAlertAsync(id);
+            return NoContent();
         }
 
         [HttpPost("{id}/cancel")]
         public async Task<IActionResult> Cancel(Guid id)
         {
-            try
-            {
-                await _alertService.CancelAlertAsync(id);
-                return NoContent();
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(new { message = ex.Message });
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
+            await _alertService.CancelAlertAsync(id);
+            return NoContent();
         }
     }
 }
